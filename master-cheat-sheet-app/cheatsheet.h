@@ -4,11 +4,15 @@
 #include <QString>
 #include <QVector>
 #include "cheatsheetentry.h"
+#include <QFile>
+#include <QJsonDocument>
+#include <QJsonArray>
+#include <QJsonObject>
 
 class CheatSheet
 {
 public:
-    CheatSheet();
+    CheatSheet(const QString& fileName);
 
     QString name;
 
@@ -16,12 +20,9 @@ public:
 
     QVector<CheatSheetEntry> entries;
 
-    void loadSheet(QString json);
+    QVector<CheatSheetEntry> loadSheet(const QString& fileName);
 
-    void updateEntry(CheatSheetEntry e);
-
-
-
+    CheatSheetEntry parseEntryJson(const QJsonObject& entry);
 };
 
 #endif // CHEATSHEET_H
