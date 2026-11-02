@@ -11,12 +11,12 @@
 class CheatSheetEntry
 {
 public:
-    CheatSheetEntry(QString cName, QVector<QString> cKeybinds, QString cDescription);
+    CheatSheetEntry(QString cName, QVector<QString> cKeybinds, QString cDescription, QString category);
 
     /**
      * @brief commandName The name of the command.
      */
-    const QString commandName;
+    QString commandName;
 
     /**
      * @brief commandKeybinds A vector of keybinds to perform this command.
@@ -28,17 +28,40 @@ public:
      */
     QString commandDescription;
 
+    /**
+     * @brief commandCategory The category for this command.
+     */
+    QString commandCategory;
+
     // Getters
+    /**
+     * @brief getCommandName Get the name of this command.
+     * @return A QString.
+     */
     QString getCommandName();
 
+    /**
+     * @brief getCommandKeybinds Get all keybinds associated with this command.
+     * @return A QVector holding QStrings.
+     */
     QVector<QString> getCommandKeybinds();
 
+    /**
+     * @brief getCommandDescription Get the description for this command.
+     * @return A QString.
+     */
     QString getCommandDescription();
 
     // Methods
-    void appendKeybind();
+    /**
+     * @brief appendKeybind Add a keybind to this commands vector.
+    */
+    void appendKeybind(QString keybind);
 
-    void updateCommandDescription();
+    /**
+     * @brief updateCommandDescription Update this commands description.
+     */
+    void updateCommandDescription(QString newDescription);
 };
 
 #endif // CHEATSHEETENTRY_H

@@ -3,15 +3,24 @@
 
 #include <QString>
 #include <QVector>
+#include "cheatsheetentry.h"
 
 class CheatSheet
 {
 public:
     CheatSheet();
 
-    virtual QString name();
+    QString name;
 
-    virtual QVector<QString> categories();
+    QVector<QString> categories;
+
+    QVector<CheatSheetEntry> entries;
+
+    void loadSheet(QString json);
+
+    void updateEntry(CheatSheetEntry e);
+
+
 
 };
 
