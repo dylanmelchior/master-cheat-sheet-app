@@ -12,12 +12,14 @@ SOURCES += \
     cheatsheet.cpp \
     cheatsheetentry.cpp \
     main.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    sheetcontainer.cpp
 
 HEADERS += \
     cheatsheet.h \
     cheatsheetentry.h \
-    mainwindow.h
+    mainwindow.h \
+    sheetcontainer.h
 
 FORMS += \
     mainwindow.ui

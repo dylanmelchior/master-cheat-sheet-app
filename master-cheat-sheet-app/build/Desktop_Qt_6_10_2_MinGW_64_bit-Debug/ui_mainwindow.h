@@ -22,6 +22,7 @@ class Ui_MainWindow
 {
 public:
     QWidget *centralwidget;
+    QWidget *sheetContainer;
     QMenuBar *menubar;
     QStatusBar *statusbar;
 
@@ -32,6 +33,9 @@ public:
         MainWindow->resize(800, 600);
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
+        sheetContainer = new QWidget(centralwidget);
+        sheetContainer->setObjectName("sheetContainer");
+        sheetContainer->setGeometry(QRect(0, 0, 801, 551));
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");

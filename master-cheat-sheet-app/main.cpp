@@ -1,4 +1,5 @@
 #include "mainwindow.h"
+#include "qmenubar.h"
 
 #include <QApplication>
 #include <QLocale>

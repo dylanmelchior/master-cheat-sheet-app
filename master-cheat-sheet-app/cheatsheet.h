@@ -12,7 +12,7 @@
 class CheatSheet
 {
 public:
-    CheatSheet(const QString& fileName);
+    CheatSheet(QString name, QVector<QString> categories, QVector<CheatSheetEntry> entries);
 
     QString name;
 
@@ -20,9 +20,13 @@ public:
 
     QVector<CheatSheetEntry> entries;
 
-    QVector<CheatSheetEntry> loadSheet(const QString& fileName);
+private:
 
-    CheatSheetEntry parseEntryJson(const QJsonObject& entry);
+
+public slots:
+
+signals:
+
 };
 
 #endif // CHEATSHEET_H

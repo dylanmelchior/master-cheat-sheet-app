@@ -4,6 +4,9 @@
 #include <QMainWindow>
 #include <QStackedWidget>
 #include <QListWidget>
+#include <sheetcontainer.h>
+#include <QFileDialog>
+#include <QMenuBar>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -22,8 +25,11 @@ public:
 private:
     Ui::MainWindow *ui;
 
-    QStackedWidget *stack;
-    QListWidget *list;
     QMenuBar *menu;
+
+    SheetContainer *container;
+
+signals:
+
 };
 #endif // MAINWINDOW_H

@@ -7,15 +7,20 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
-    auto *list = new QListWidget;
-    auto *stack = new QStackedWidget;
-    auto *menu = new QMenuBar;
+    menu = new QMenuBar();
+    this->setMenuBar(menu);
+    QMenu *fileMenu = menu->addMenu("File");
+    QAction *loadAction = fileMenu->addAction("Load New");
 
-    connect(list, &QListWidget::currentRowChanged,
-            stack, &QStackedWidget::setCurrentIndex);
+    container = new SheetContainer(this);
+    setCentralWidget(container);   // MainWindow takes ownership
+
+    connect(loadAction, &QAction::triggered,
+            container, &SheetContainer::loadSheet);
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
 }
+
