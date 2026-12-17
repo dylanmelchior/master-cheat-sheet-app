@@ -1,0 +1,10 @@
+{
+	"Commands": [
+			{
+				"Name": "Cut Line",	
+				"Keybinds": ["Ctrl+X"],
+				"Description": "Delete line & copy to clipboard",
+				"Category": "Basic Editing"
+			}
+		    ]
+}
